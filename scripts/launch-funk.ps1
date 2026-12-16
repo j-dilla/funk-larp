@@ -83,6 +83,7 @@ $opt = @{
     vsync               = 'off'
     shader_wait         = 'full'
     dualsense_triggers  = 'on'
+    button_prompts      = 'default'
     no_vignette         = 'off'
     no_aim_vignette     = 'off'
     no_dark_edges       = 'off'
@@ -297,6 +298,14 @@ if ($opt['display_mode'] -eq 'borderless') { $env:LARP_DISPLAY_MODE = 'borderles
 if ($opt['vsync'] -eq 'on') { $env:LARP_VSYNC = '1' }
 if ($opt['shader_wait'] -eq 'skip') { $env:LARP_WAIT_PIPELINES = '0' }
 if ($opt['dualsense_triggers'] -eq 'on') { $env:LARP_DS_TRIGGERS = '1' }
+# default leaves LARP_PROMPTS unset, so the F10 -> Controller -> Button icons choice applies. An unknown
+# value warns and stays default.
+$buttonPromptsValues = @('default', 'auto', 'xbox', 'playstation', 'switch', 'keys')
+if ($buttonPromptsValues -notcontains $opt['button_prompts']) {
+    Write-Warning "${ini}: button_prompts must be one of: $($buttonPromptsValues -join ', '); default is used"
+    $opt['button_prompts'] = 'default'
+}
+if ($opt['button_prompts'] -ne 'default') { $env:LARP_PROMPTS = $opt['button_prompts'] }
 if ($opt['no_vignette'] -eq 'on') { $env:LARP_NO_VIGNETTE = '1' }
 if ($opt['no_aim_vignette'] -eq 'on') { $env:LARP_NO_AIM_VIGNETTE = '1' }
 if ($opt['no_dark_edges'] -eq 'on') { $env:LARP_NO_SCREEN_GRADIENT = '1' }
@@ -496,6 +505,7 @@ Write-Host "  log:        $log"
 if ($preloadRun) {
     Write-Host '  mode:       Prepare Shaders (LARP_PRELOAD=1): compiles every catalog pipeline, then exits' -ForegroundColor Cyan
 }
+Write-Host "  prompts:    $(if ($env:LARP_PROMPTS) { $env:LARP_PROMPTS } else { 'default (F10 -> Controller -> Button icons)' })"
 Write-Host "  hdr:        $hdrNote"
 Write-Host "  vsync:      $vsyncNote"
 if ($vsyncIgnored) {
