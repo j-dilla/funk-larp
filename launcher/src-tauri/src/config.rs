@@ -357,6 +357,7 @@ pub const FIELDS: &[Field] = &[
     opt(3, "audio_reverb", "Reverb", "Process room reflections in the audio mix.", TOGGLE, "on"),
     hint(opt(3, "audio_lock", "Audio lock", "Keep up to 1 GiB of audio memory in RAM to reduce paging.", TOGGLE, "off"), "Reserves up to 1 GiB of RAM."),
     opt(3, "dualsense_triggers", "DualSense triggers", "Use adaptive trigger resistance on a supported controller.", TOGGLE, "on"),
+    hint(opt(3, "button_prompts", "Button icons", "Lock the on-screen button icons for every start. Default keeps the F10 Button icons choice. Switch pads SDL recognises are read by their printed letters; Switch does that for every non-PlayStation pad, Xbox reads every pad by position.", &["default", "auto", "xbox", "playstation", "switch", "keys"], "default"), "Default lets F10 choose."),
 
     hint(opt(4, "stream_budget", "Streaming budget", "Limit memory for streamed assets in MB.", &["default", "2500", "3000", "3500", "4096", "5000", "6236"], "default"), "In MB"),
     hint(opt(4, "kept_mips_mb", "Texture retention", "Keep texture mip levels in memory. Default is 512 MiB.", &["default", "512", "1024", "2048"], "default"), "In MiB. Default is 512."),

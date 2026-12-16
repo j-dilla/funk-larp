@@ -123,6 +123,7 @@ SDL reports face buttons **by position**: the bottom button is Xbox **A**, which
 A pad with Switch letters that SDL does not recognise as one (for example an 8BitDo pad in X-input or D-input mode) is still read by position. To read it by printed letter, pick the **Switch** button icons:
 
 - **F10 → Controller → Button icons → Switch** (applies from the next start),
+- `button_prompts = switch` in `options.ini` or **Funk 2 Launcher → Settings → Audio & Input → Button icons** (FUNK's `launch-funk.ps1`; locks the F10 row for that launch),
 - `LARP_PROMPTS=switch` in the environment, as the `6-Play-*-Gamepad-Switch.bat` [launcher templates](launchers/README.md) set it.
 
 **Switch** reads every SDL pad but PlayStation ones with A↔B and X↔Y swapped, so with it an Xbox pad's A acts as B. `play.log` shows `host pads: Switch face layout for every pad` when it is on.
